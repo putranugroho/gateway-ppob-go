@@ -1,0 +1,29 @@
+services:
+  gateway-ppob-go:
+    build: .
+    container_name: ibpr_gateway_ppob_go
+    restart: always
+    networks:
+      - app_ibpr_network
+      - postgres_middleware_net
+    environment:
+      APP_PORT: "8094"
+      DBUSERNAME: "mtd"
+      DBNAME: "cms_atm"
+      DBPASS: "123"
+      DBHOST: "103.96.147.187"
+      DBPORT: "5432"
+      DBSSLMODE: "disable"
+      API_KEY: "123"
+      API_KEY_CMS: "123"
+      API_KEY_CORE: "rahasia123"
+      CMS_GATEWAY_URL: "http://103.96.147.187:9002"
+    ports:
+      - "8094:8094"
+
+networks:
+  app_ibpr_network:
+    external: true
+  postgres_middleware_net:
+    external: true
+    name: postgres-middleware_default
